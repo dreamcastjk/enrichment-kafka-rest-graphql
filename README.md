@@ -12,3 +12,17 @@
 ```bash
 ./vendor/bin/pint
 ```
+- Without changes
+```bash
+./vendor/bin/pint --test
+```
+- Checking specific directories or files
+```bash
+./vendor/bin/pint app/Models
+
+./vendor/bin/pint app/Models/User.php
+```
+- Display changes
+```bash
+  ./vendor/bin/pint -v
+```
