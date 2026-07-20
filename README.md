@@ -7,6 +7,22 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+# Local development with docker
+- copy .env.example to .env
+```bash
+cp .env.example .env
+```
+- (!!! OPTIONAL !!!) set .env variables
+- In root directory run
+```bash
+docker compose up -d --build
+docker compose exec app composer install
+docker compose exec app php artisan migrate
+```
+
+### Project will be available at http://localhost:8080 by default
+### Kafka UI available at http://localhost:8081 by default
+
 # Code quality and styling
 - from root directory run
 ```bash
