@@ -7,7 +7,7 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-# Local development with docker
+# Local development wia docker
 - copy .env.example to .env
 ```bash
 cp .env.example .env
