@@ -129,7 +129,7 @@ services:
                 condition: service_healthy
             kafka:
                 condition: service_healthy
-        command: ["php", "artisan", "tinker", "--execute=echo 'kafka worker placeholder, waiting for consumer command';"]
+        command: ["php", "artisan", "app:people-consumer"]
         networks:
             - app-network
 

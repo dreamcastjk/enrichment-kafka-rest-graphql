@@ -19,6 +19,7 @@ docker compose up -d --build
 docker compose exec app composer install
 docker compose exec app php artisan migrate
 ```
+- App console command prefix `docker compose exec app`
 
 ### Project will be available at http://localhost:8080 by default
 ### Kafka UI available at http://localhost:8081 by default

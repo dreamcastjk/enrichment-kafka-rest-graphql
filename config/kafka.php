@@ -85,4 +85,9 @@ return [
      | Kafka message id key name
      */
     'message_id_key' => env('MESSAGE_ID_KEY', 'laravel-kafka::message-id'),
+
+    'topic' => [
+        'fio' => env(key: 'KAFKA_TOPIC_FIO', default: 'FIO'),
+        'fio_failed' => env(key: 'KAFKA_TOPIC_FIO_FAILED', default: 'FIO_FAILED'),
+    ],
 ];

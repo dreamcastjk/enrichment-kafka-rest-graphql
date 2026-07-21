@@ -15,6 +15,7 @@ RUN docker-php-ext-install -j"$(nproc)" \
         pgsql \
         zip \
         opcache \
+        pcntl \
     && pecl install rdkafka \
     && docker-php-ext-enable rdkafka
 
