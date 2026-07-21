@@ -73,6 +73,22 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'fio_received' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/kafka/received/fio-received.log'),
+            'level' => env(key: 'LOG_LEVEL', default: 'debug'),
+            'days' => env(key: 'LOG_DAILY_DAYS', default: 14),
+            'replace_placeholders' => true,
+        ],
+
+        'fio_error' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/kafka/error/fio-error.log'),
+            'level' => env(key: 'LOG_LEVEL', default: 'debug'),
+            'days' => env(key: 'LOG_DAILY_DAYS', default: 14),
+            'replace_placeholders' => true,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),

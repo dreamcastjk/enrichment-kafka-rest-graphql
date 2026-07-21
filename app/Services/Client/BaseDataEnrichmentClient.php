@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services\Client;
+
+use Illuminate\Support\Facades\Http;
+use App\Contracts\Services\Client\DataEnrichmentClient;
+
+abstract class BaseDataEnrichmentClient implements DataEnrichmentClient
+{
+    public function getData(string $name)
+    {
+        return Http::get(url: $this->getUrl(), query: ['name' => $name])->json();
+    }
+}
