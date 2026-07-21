@@ -72,7 +72,10 @@ class ProcessPeopleHandler implements Handler
 
             $this->logHelper->write($logData);
 
-            $this->fioProducer->send(topic: config(key: 'kafka.topic.fio_failed'), body: $data->toArray());
+            $this->fioProducer->send(
+                topic: config(key: 'kafka.topic.fio_failed'),
+                body: $data->toArray() + ['error' => $exception->getMessage()]
+            );
 
             if (! $exception instanceof ValidationException) {
                 throw $exception;

@@ -11,6 +11,6 @@ abstract class BaseDataEnrichmentClient implements DataEnrichmentClient
 {
     public function getData(string $name)
     {
-        return Http::get(url: $this->getUrl(), query: ['name' => $name])->json();
+        return Http::get(url: $this->getUrl(), query: ['name' => $name])->throw()->json();
     }
 }
