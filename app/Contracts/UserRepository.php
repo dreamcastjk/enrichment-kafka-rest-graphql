@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Contracts;
 
-use App\DTO\PeopleData;
+use App\DTO\UserData;
 use Illuminate\Pagination\LengthAwarePaginator;
 
-interface PeopleRepository
+interface UserRepository
 {
     public function getPaginatedList(): LengthAwarePaginator;
 
-    public function store(PeopleData $data): void;
+    public function store(UserData $data): void;
 
     public function deleteById(int $id): void;
 }

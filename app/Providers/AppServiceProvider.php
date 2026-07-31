@@ -8,22 +8,22 @@ use Illuminate\Foundation\Application;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use App\Enums\ExternalApi\EnrichmentType;
-use App\Contracts\Services\Client\AgifyClient;
-use App\Contracts\Services\Client\GenderizeClient;
-use App\Contracts\Services\Client\NationalizeClient;
-use App\Contracts\Services\Client\DataEnrichmentClient;
+use App\Contracts\Services\Client\AgifyClientUser;
+use App\Contracts\Services\Client\GenderizeClientUser;
+use App\Contracts\Services\Client\NationalizeClientUser;
+use App\Contracts\Services\Client\UserDataEnrichmentClient;
 
 class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
         $this->app->bind(
-            abstract: DataEnrichmentClient::class,
-            concrete: function (Application $app, array $params): DataEnrichmentClient {
+            abstract: UserDataEnrichmentClient::class,
+            concrete: function (Application $app, array $params): UserDataEnrichmentClient {
                 $clientClass = match ($params['type']) {
-                    EnrichmentType::Agify => AgifyClient::class,
-                    EnrichmentType::Genderize => GenderizeClient::class,
-                    EnrichmentType::Nationalize => NationalizeClient::class,
+                    EnrichmentType::Agify => AgifyClientUser::class,
+                    EnrichmentType::Genderize => GenderizeClientUser::class,
+                    EnrichmentType::Nationalize => NationalizeClientUser::class,
                 };
 
                 return $this->app->make($clientClass);

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Services\Client;
 
 use Illuminate\Support\Facades\Http;
-use App\Contracts\Services\Client\DataEnrichmentClient;
+use App\Contracts\Services\Client\UserDataEnrichmentClient;
 
-abstract class BaseDataEnrichmentClient implements DataEnrichmentClient
+abstract class BaseUserDataEnrichmentClient implements UserDataEnrichmentClient
 {
     public function getData(string $name): array
     {

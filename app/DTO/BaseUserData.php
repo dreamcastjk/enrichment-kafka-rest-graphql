@@ -6,7 +6,7 @@ namespace App\DTO;
 
 use Spatie\LaravelData\Data;
 
-class BasePeopleData extends Data
+class BaseUserData extends Data
 {
     public string $name;
 

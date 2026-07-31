@@ -6,7 +6,7 @@ namespace App\DTO;
 
 use App\Enums\Gender;
 
-class PeopleData extends BasePeopleData
+class UserData extends BaseUserData
 {
     public int $age;
 

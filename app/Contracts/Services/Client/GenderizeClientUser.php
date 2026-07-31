@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Contracts\Services\Client;
 
-use App\Services\Client\BaseDataEnrichmentClient;
+use App\Services\Client\BaseUserDataEnrichmentClient;
 
-class GenderizeClient extends BaseDataEnrichmentClient
+class GenderizeClientUser extends BaseUserDataEnrichmentClient
 {
     public function getUrl(): string
     {

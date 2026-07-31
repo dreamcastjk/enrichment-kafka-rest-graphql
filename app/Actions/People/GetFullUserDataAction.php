@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 namespace App\Actions\People;
 
-use App\DTO\PeopleData;
+use App\DTO\UserData;
 use App\DTO\FioErrorData;
-use App\DTO\BasePeopleData;
+use App\DTO\BaseUserData;
 use App\Events\FioErrorEvent;
 use App\Enums\ExternalApi\EnrichmentType;
 use App\Exceptions\FioClientErrorException;
-use App\Contracts\Services\Client\DataEnrichmentClient;
+use App\Contracts\Services\Client\UserDataEnrichmentClient;
 
-class GetFullPeopleDataAction
+class GetFullUserDataAction
 {
-    public function execute(BasePeopleData $data): PeopleData
+    public function execute(BaseUserData $data): UserData
     {
         $name = $data->name;
 
-        $ageData = app(DataEnrichmentClient::class, parameters: ['type' => EnrichmentType::Agify])->getData($name);
-        $genderData = app(DataEnrichmentClient::class, parameters: ['type' => EnrichmentType::Genderize])->getData($name);
-        $nationalityData = app(DataEnrichmentClient::class, parameters: ['type' => EnrichmentType::Nationalize])->getData($name);
+        $ageData = app(UserDataEnrichmentClient::class, parameters: ['type' => EnrichmentType::Agify])->getData($name);
+        $genderData = app(UserDataEnrichmentClient::class, parameters: ['type' => EnrichmentType::Genderize])->getData($name);
+        $nationalityData = app(UserDataEnrichmentClient::class, parameters: ['type' => EnrichmentType::Nationalize])->getData($name);
 
         if ($this->hasError($ageData) || $this->hasError($genderData) || $this->hasError($nationalityData)) {
             $errorData = FioErrorData::from(['body' => $data->toArray(), 'errorMessage' => __(key: 'fio.client.error')]);
@@ -37,7 +37,7 @@ class GetFullPeopleDataAction
             'nationality' => data_get(target: $nationalityData, key: 'country.0.country_id')
         ];
 
-        return PeopleData::from($fullData);
+        return UserData::from($fullData);
     }
 
     private function hasError(array $data): bool

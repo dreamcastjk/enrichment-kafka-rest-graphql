@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Contracts\Services\Client;
 
-use App\Services\Client\BaseDataEnrichmentClient;
+use App\Services\Client\BaseUserDataEnrichmentClient;
 
-class AgifyClient extends BaseDataEnrichmentClient
+class AgifyClientUser extends BaseUserDataEnrichmentClient
 {
     public function getUrl(): string
     {

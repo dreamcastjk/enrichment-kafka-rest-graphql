@@ -6,25 +6,25 @@ namespace App\Kafka\Handlers;
 
 use Exception;
 use App\DTO\FioErrorData;
-use App\DTO\BasePeopleData;
+use App\DTO\BaseUserData;
 use App\Events\FioReceivedEvent;
 use Junges\Kafka\Contracts\Handler;
 use App\Events\FioErrorEvent;
-use App\Actions\People\StorePeopleAction;
+use App\Actions\People\StoreUserAction;
 use Illuminate\Support\Facades\Validator;
 use Junges\Kafka\Contracts\MessageConsumer;
 use Junges\Kafka\Contracts\ConsumerMessage;
 use Illuminate\Validation\ValidationException;
-use App\Actions\People\GetFullPeopleDataAction;
+use App\Actions\People\GetFullUserDataAction;
 
-class ProcessPeopleHandler implements Handler
+class ProcessUserHandler implements Handler
 {
     public function __invoke(ConsumerMessage $message, MessageConsumer $consumer): void
     {
         FioReceivedEvent::dispatch($message);
 
         try {
-            $data = BasePeopleData::from($message->getBody());
+            $data = BaseUserData::from($message->getBody());
 
             $this->processMessageData($data);
 
@@ -40,7 +40,7 @@ class ProcessPeopleHandler implements Handler
         }
     }
 
-    private function processMessageData(BasePeopleData $data): void
+    private function processMessageData(BaseUserData $data): void
     {
         $validator = $this->validateData($data->toArray());
 
@@ -48,9 +48,9 @@ class ProcessPeopleHandler implements Handler
             throw new ValidationException($validator);
         }
 
-        $data = app(abstract: GetFullPeopleDataAction::class)->execute($data);
+        $data = app(abstract: GetFullUserDataAction::class)->execute($data);
 
-        app(abstract: StorePeopleAction::class)->execute($data);
+        app(abstract: StoreUserAction::class)->execute($data);
     }
 
     private function validateData(array $data)

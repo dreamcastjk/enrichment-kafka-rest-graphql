@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace App\Repositories\People;
+namespace App\Repositories;
 
-use App\Models\People;
-use App\DTO\PeopleData;
+use App\Models\User;
+use App\DTO\UserData;
 use App\Contracts\HasRepositoryModel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
-use App\Contracts\PeopleRepository as PeopleRepositoryContract;
+use App\Contracts\UserRepository as PeopleRepositoryContract;
 
-class PeopleRepository implements HasRepositoryModel, PeopleRepositoryContract
+class UserRepository implements HasRepositoryModel, PeopleRepositoryContract
 {
     private const int DEFAULT_LIST_PAGINATION_PER_PAGE = 5;
 
     public function getModel(): string
     {
-        return People::class;
+        return User::class;
     }
 
     public function getBaseQuery(): Builder
@@ -30,7 +30,7 @@ class PeopleRepository implements HasRepositoryModel, PeopleRepositoryContract
         return $this->getBaseQuery()->paginate(perPage: static::DEFAULT_LIST_PAGINATION_PER_PAGE);
     }
 
-    public function store(PeopleData $data): void
+    public function store(UserData $data): void
     {
         $this->getBaseQuery()->create(attributes: $data->toArray());
     }

@@ -10,9 +10,9 @@ use Junges\Kafka\Message\Message;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Attributes\Description;
 
-#[Signature('app:people-producer')]
+#[Signature('app:fio-producer')]
 #[Description('Command description')]
-class PeopleProducer extends Command
+class FioProducer extends Command
 {
     public function handle(): void
     {
