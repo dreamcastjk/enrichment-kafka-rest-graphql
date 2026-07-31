@@ -17,6 +17,6 @@ class LogHelper
             $channel = config(key: 'logging.default');
         }
 
-        Log::channel($channel)->{$data->type}($data->message, $data->contextData);
+        Log::channel($channel->value)->{$data->type->value}($data->message, $data->contextData);
     }
 }

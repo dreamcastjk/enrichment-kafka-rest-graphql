@@ -9,7 +9,7 @@ use App\Contracts\Services\Client\DataEnrichmentClient;
 
 abstract class BaseDataEnrichmentClient implements DataEnrichmentClient
 {
-    public function getData(string $name)
+    public function getData(string $name): array
     {
         return Http::get(url: $this->getUrl(), query: ['name' => $name])->throw()->json();
     }
