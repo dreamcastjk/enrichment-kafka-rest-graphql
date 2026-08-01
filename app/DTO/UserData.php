@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\DTO;
 
 use App\Enums\Gender;
+use Spatie\LaravelData\Optional;
 
 class UserData extends BaseUserData
 {
-    public int $age;
+    public Optional|int $age;
 
-    public Gender $gender;
+    public Optional|Gender $gender;
 
-    public string $nationality;
+    public Optional|string $nationality;
 }
