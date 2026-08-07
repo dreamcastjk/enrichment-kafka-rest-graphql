@@ -8,20 +8,23 @@ use App\Models\User;
 use App\DTO\UserData;
 use Illuminate\Http\JsonResponse;
 use App\Http\Requests\UserRequest;
+use App\DTO\Query\UserSearchQuery;
 use App\Http\Resources\UserResource;
 use App\Http\Controllers\Controller;
 use App\Actions\User\StoreUserAction;
 use App\Actions\User\DeleteUserAction;
 use App\Actions\User\UpdateUserAction;
+use App\Http\Requests\UserListRequest;
 use Symfony\Component\HttpFoundation\Response;
 use App\Actions\User\GetUserPaginatedListAction;
 
 class UserController extends Controller
 {
-    public function index(GetUserPaginatedListAction $action): JsonResponse
+    public function index(UserListRequest $request, GetUserPaginatedListAction $action): JsonResponse
     {
-        # TODO: add filtering
-        $list = $action->execute();
+        $query = UserSearchQuery::from($request->validated());
+
+        $list = $action->execute($query);
 
         return $this->successResponse(data: UserResource::collection(resource: $list));
     }

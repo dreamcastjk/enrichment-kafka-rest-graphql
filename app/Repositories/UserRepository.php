@@ -6,6 +6,7 @@ namespace App\Repositories;
 
 use App\Models\User;
 use App\DTO\UserData;
+use App\DTO\Query\UserSearchQuery;
 use App\Contracts\HasRepositoryModel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -25,9 +26,26 @@ class UserRepository implements HasRepositoryModel, UserRepositoryContract
         return $this->getModel()::query();
     }
 
-    public function getPaginatedList(): LengthAwarePaginator
+    public function getPaginatedList(UserSearchQuery $query): LengthAwarePaginator
     {
-        return $this->getBaseQuery()->paginate(perPage: static::DEFAULT_LIST_PAGINATION_PER_PAGE);
+        $listQuery = $this->getBaseQuery()
+            ->when(value: ! is_null($query->name), callback: static function (Builder $builder) use ($query): void {
+                $builder->whereRaw(
+                    sql: "CONCAT_WS(' ', name, surname, patronymic) ILIKE ?",
+                    bindings: ["%$query->name%"]
+                );
+            })
+            ->when(value: ! is_null($query->age), callback: static function (Builder $builder) use ($query): void {
+                $builder->where('age', $query->age);
+            })
+            ->when(value: ! is_null($query->gender), callback: static function (Builder $builder) use ($query): void {
+                $builder->where('gender', $query->gender->value);
+            })
+            ->when(value: ! is_null($query->nationality), callback: static function (Builder $builder) use ($query): void {
+                $builder->where('nationality', $query->nationality);
+            });
+
+        return $listQuery->paginate(perPage: static::DEFAULT_LIST_PAGINATION_PER_PAGE);
     }
 
     public function store(UserData $data): User

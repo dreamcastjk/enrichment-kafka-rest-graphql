@@ -12,9 +12,16 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 pest()->use(RefreshDatabase::class);
 
 test(description: 'Getting success paginated list of users', closure: function () {
-    User::factory(count: 10)->create();
+    $users = User::factory(count: 10)->create();
 
-    $response = $this->get(uri: route(name: 'users.index'));
+    $queryParameters = [
+        'name' => $users->first()->name,
+        'age' => $users->first()->age,
+        'gender' => $users->first()->gender,
+        'nationality' => $users->first()->nationality,
+    ];
+
+    $response = $this->get(uri: route(name: 'users.index', parameters: $queryParameters));
 
     $response->assertOk();
 });
