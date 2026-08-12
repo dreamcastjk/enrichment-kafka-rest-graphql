@@ -25,6 +25,11 @@ WORKDIR /var/www/html
 
 COPY docker/php/local.ini /usr/local/etc/php/conf.d/local.ini
 
+COPY docker/php/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+ENTRYPOINT ["docker-entrypoint.sh"]
+
 FROM base AS app
 
 EXPOSE 9000
