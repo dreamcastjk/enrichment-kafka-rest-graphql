@@ -16,8 +16,8 @@ RUN docker-php-ext-install -j"$(nproc)" \
         zip \
         opcache \
         pcntl \
-    && pecl install rdkafka \
-    && docker-php-ext-enable rdkafka
+    && pecl install rdkafka redis \
+    && docker-php-ext-enable rdkafka redis
 
 COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
 
