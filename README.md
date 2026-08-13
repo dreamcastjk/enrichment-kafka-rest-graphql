@@ -21,6 +21,11 @@ docker compose exec app php artisan migrate
 ```
 - App console command prefix `docker compose exec app`
 
+- Testing launch
+```bash
+docker compose exec app ./vendor/bin/pest
+```
+
 ### Project will be available at http://localhost:8080 by default
 ### Kafka UI available at http://localhost:8081 by default
 
@@ -43,3 +48,11 @@ docker compose exec app php artisan migrate
 ```bash
   ./vendor/bin/pint -v
 ```
+
+TODO:
+1. Дописать api doc'у
+2. Выставить GraphQL методы по REST
+3. Добавить кэширование в redis (DONE)
+4. Просмотреть где не хватает логов
+5. Дописать тесты, Unit, Feature, Integraton
+6. Проверить где и что перенести в конфиги и .env
