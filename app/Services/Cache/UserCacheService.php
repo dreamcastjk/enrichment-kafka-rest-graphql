@@ -17,6 +17,10 @@ class UserCacheService implements UserCacheServiceContract
 
     private const TTL_DEFAULT_IN_SECONDS = 3600;
 
+    private const string CACHE_KEY_USER = "user:id-%d";
+
+    private const string CACHE_KEY_PAGINATED_LIST = "users:page-%d:per-page-%d";
+
     public function __construct(private readonly UserRepository $userRepository)
     {
     }
@@ -26,7 +30,7 @@ class UserCacheService implements UserCacheServiceContract
         $perPageCount = UserRepository::DEFAULT_LIST_PAGINATION_PER_PAGE;
 
         $cached = Cache::tags(names: [static::TAG])->remember(
-            key: "users:page-$query->page:per-page-$perPageCount",
+            key: $this->getPaginatedListKey($query->page, $perPageCount),
             ttl: static::TTL_DEFAULT_IN_SECONDS,
             callback: function () use ($query): array {
                 $paginator = $this->userRepository->getPaginatedList($query);
@@ -53,7 +57,7 @@ class UserCacheService implements UserCacheServiceContract
         $userData = $user->toArray();
 
         Cache::tags(names: [static::TAG])->put(
-            key: "user:id-{$user['id']}",
+            key: $this->getUserKey(id: data_get(target: $user, key: 'id')),
             value: $user,
             ttl: static::TTL_DEFAULT_IN_SECONDS
         );
@@ -69,5 +73,15 @@ class UserCacheService implements UserCacheServiceContract
     public function flushAll(): void
     {
         Cache::tags(names: [self::TAG])->flush();
+    }
+
+    private function getPaginatedListKey(int $page, int $perPage): string
+    {
+        return sprintf(static::CACHE_KEY_PAGINATED_LIST, $page, $perPage);
+    }
+
+    private function getUserKey(int $id): string
+    {
+        return sprintf(static::CACHE_KEY_USER, $id);
     }
 }
