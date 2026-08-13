@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use OpenApi\Attributes as OA;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
+#[OA\Info(version: "1.0.0", title: "Enrichment OpenAPI documentation")]
 abstract class Controller
 {
     public function successResponse(

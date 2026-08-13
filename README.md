@@ -21,6 +21,19 @@ docker compose exec app php artisan migrate
 ```
 - App console command prefix `docker compose exec app`
 
+# API documentation
+Generate API documentation
+```bash
+docker compose exec app php artisan l5-swagger:generate
+```
+
+API documentation available at http://localhost:8080/api/documentation by default (see config/l5-swagger.php for details)
+
+- Testing launch
+```bash
+docker compose exec app ./vendor/bin/pest
+```
+
 ### Project will be available at http://localhost:8080 by default
 ### Kafka UI available at http://localhost:8081 by default
 
