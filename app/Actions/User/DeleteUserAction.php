@@ -8,12 +8,12 @@ use App\Repositories\UserRepository;
 
 class DeleteUserAction
 {
-    public function __construct(private readonly UserRepository $peopleRepository)
+    public function __construct(private readonly UserRepository $userRepository)
     {
     }
 
     public function execute(int $id): void
     {
-        $this->peopleRepository->deleteById($id);
+        $this->userRepository->deleteById($id);
     }
 }

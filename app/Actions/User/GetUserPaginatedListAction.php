@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace App\Actions\User;
 
 use App\DTO\Query\UserSearchQuery;
-use App\Repositories\UserRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
+use App\Contracts\Services\Cache\UserCacheServiceContract;
 
 class GetUserPaginatedListAction
 {
-    public function __construct(private readonly UserRepository $peopleRepository)
+    public function __construct(private readonly UserCacheServiceContract $userCacheService)
     {
     }
 
     public function execute(UserSearchQuery $query): LengthAwarePaginator
     {
-        return $this->peopleRepository->getPaginatedList($query);
+        return $this->userCacheService->list($query);
     }
 }

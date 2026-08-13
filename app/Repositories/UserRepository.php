@@ -14,7 +14,7 @@ use App\Contracts\UserRepository as UserRepositoryContract;
 
 class UserRepository implements HasRepositoryModel, UserRepositoryContract
 {
-    private const int DEFAULT_LIST_PAGINATION_PER_PAGE = 5;
+    public const int DEFAULT_LIST_PAGINATION_PER_PAGE = 5;
 
     public function getModel(): string
     {

@@ -6,13 +6,12 @@ namespace App\Actions\User;
 
 use App\Models\User;
 use App\DTO\UserData;
-use App\DTO\BaseUserData;
 use App\Repositories\UserRepository;
 
 class StoreUserAction
 {
     public function __construct(
-        private readonly UserRepository $repository,
+        private readonly UserRepository $userRepository,
         private readonly GetFullUserDataAction $getFullUserDataAction
     ) {}
 
@@ -20,6 +19,6 @@ class StoreUserAction
     {
         $fullData = $this->getFullUserDataAction->execute($data);
 
-        return $this->repository->store($fullData);
+        return $this->userRepository->store($fullData);
     }
 }

@@ -22,7 +22,7 @@ class UserController extends Controller
 {
     public function index(UserListRequest $request, GetUserPaginatedListAction $action): JsonResponse
     {
-        $query = UserSearchQuery::from($request->validated());
+        $query = UserSearchQuery::from($request->validated() + ['page' => $request->query(key: 'page', default: 1)]);
 
         $list = $action->execute($query);
 

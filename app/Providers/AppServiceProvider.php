@@ -8,9 +8,11 @@ use Illuminate\Foundation\Application;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 use App\Services\Client\AgifyUserClient;
+use App\Services\Cache\UserCacheService;
 use App\Enums\ExternalApi\EnrichmentType;
 use App\Services\Client\GenderizeUserClient;
 use App\Services\Client\NationalizeUserClient;
+use App\Contracts\Services\Cache\UserCacheServiceContract;
 use App\Contracts\Services\Client\UserDataEnrichmentClient;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,6 +31,8 @@ class AppServiceProvider extends ServiceProvider
                 return $this->app->make($clientClass);
             }
         );
+
+        $this->app->singleton(abstract: UserCacheServiceContract::class, concrete: UserCacheService::class);
     }
 
     public function boot(): void

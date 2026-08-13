@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Models\User;
 use App\Enums\Gender;
+use Illuminate\Support\Facades\Cache;
 use App\Services\Client\AgifyUserClient;
+use App\Services\Cache\UserCacheService;
 use App\Services\Client\GenderizeUserClient;
 use App\Services\Client\NationalizeUserClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -67,6 +69,10 @@ it(description: 'Stores user by given data', closure: function () {
     $response->assertCreated();
 
     $this->assertDatabaseHas(User::class, $data);
+
+    $userId = $response->json(key: 'data.id');
+
+    expect(Cache::tags(names: [UserCacheService::TAG])->has("user:id-$userId"))->toBeTrue();
 });
 
 it(description: 'Updates user by given data', closure: function () {
