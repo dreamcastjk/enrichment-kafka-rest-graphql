@@ -16,6 +16,6 @@ class GetUserPaginatedListAction
 
     public function execute(UserSearchQuery $query): LengthAwarePaginator
     {
-        return $this->userCacheService->list($query);
+        return $this->userCacheService->getPaginatedList($query);
     }
 }
