@@ -1,73 +1,10 @@
-"A datetime string with format `Y-m-d H:i:s`, e.g. `2018-05-23 13:43:32`."
-scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
-
+# Базовые корневые типы операций. Файл независим от моделей:
+# каждая модель из graphql/schemas/*.graphql добавляет свои поля
+# через `extend type Query` / `extend type Mutation`.
 "Indicates what fields are available at the top level of a query operation."
-type Query {
-    users(
-        page: Int
-        name: String
-        age: Int @rules(apply: ["min:1", "max:100"])
-        gender: Gender
-        nationality: String
-    ): UserList! @field(resolver: "App\\GraphQL\\Queries\\User\\UsersQuery")
-}
+type Query @schemaRoot
 
-type Mutation {
-    createUser(input: UserInput!): User! @field(resolver: "App\\GraphQL\\Mutations\\User\\CreateUser")
-    updateUser(id: ID!, input: UserInput!): User! @field(resolver: "App\\GraphQL\\Mutations\\User\\UpdateUser")
-    deleteUser(id: ID!): Boolean! @field(resolver: "App\\GraphQL\\Mutations\\User\\DeleteUser")
-}
+"Indicates what fields are available at the top level of a mutation operation."
+type Mutation @schemaRoot
 
-type User {
-    id: ID!
-    name: String!
-    surname: String!
-    patronymic: String
-    age: Int
-    gender: Gender
-    nationality: String
-}
-
-type UserList {
-    data: [User!]!
-    links: UserListLinks!
-    meta: UserListMeta!
-}
-
-type UserListLinks {
-    first: String
-    last: String
-    prev: String
-    next: String
-}
-
-type UserListMeta {
-    currentPage: Int! @rename(attribute: "current_page")
-    from: Int
-    lastPage: Int! @rename(attribute: "last_page")
-    links: [PaginationLink!]!
-    path: String!
-    perPage: Int! @rename(attribute: "per_page")
-    to: Int
-    total: Int!
-}
-
-type PaginationLink {
-    url: String
-    label: String!
-    active: Boolean!
-}
-
-input UserInput {
-    name: String! @rules(apply: ["min:2", "max:255"])
-    surname: String! @rules(apply: ["min:2", "max:255"])
-    patronymic: String @rules(apply: ["min:2", "max:255"])
-    age: Int @rules(apply: ["min:1", "max:150"])
-    gender: Gender
-    nationality: String
-}
-
-enum Gender {
-    male
-    female
-}
+#import schemas/*.graphql

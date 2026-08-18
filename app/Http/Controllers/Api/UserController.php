@@ -199,7 +199,7 @@ class UserController extends Controller
     )]
     public function destroy(User $user, DeleteUserAction $action): JsonResponse
     {
-        $action->execute($user->id);
+        $action->execute($user);
 
         return $this->successResponse(statusCode: Response::HTTP_NO_CONTENT);
     }

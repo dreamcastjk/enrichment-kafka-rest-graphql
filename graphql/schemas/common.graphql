@@ -1,0 +1,26 @@
+"A datetime string with format `Y-m-d H:i:s`, e.g. `2018-05-23 13:43:32`."
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+type PaginationLink {
+    url: String
+    label: String!
+    active: Boolean!
+}
+
+type ListLinks {
+    first: String
+    last: String
+    prev: String
+    next: String
+}
+
+type ListMeta {
+    currentPage: Int! @rename(attribute: "current_page")
+    from: Int
+    lastPage: Int! @rename(attribute: "last_page")
+    links: [PaginationLink!]!
+    path: String!
+    perPage: Int! @rename(attribute: "per_page")
+    to: Int
+    total: Int!
+}
