@@ -29,26 +29,26 @@ class UserCacheService implements UserCacheServiceContract
     {
         $perPageCount = UserRepository::DEFAULT_LIST_PAGINATION_PER_PAGE;
 
-        $cached = Cache::tags(names: [static::TAG])->remember(
+        $usersListData = Cache::tags(names: [static::TAG])->remember(
             key: $this->getPaginatedListKey($query->page, $perPageCount),
             ttl: static::TTL_DEFAULT_IN_SECONDS,
             callback: function () use ($query): array {
-                $paginator = $this->userRepository->getPaginatedList($query);
+                $usersList = $this->userRepository->getPaginatedList($query);
 
                 return [
-                    'items' => $paginator->getCollection()->map->toArray()->all(),
-                    'total' => $paginator->total(),
-                    'per_page' => $paginator->perPage(),
-                    'current_page' => $paginator->currentPage(),
+                    'items' => $usersList->getCollection()->map->toArray()->all(),
+                    'total' => $usersList->total(),
+                    'per_page' => $usersList->perPage(),
+                    'current_page' => $usersList->currentPage(),
                 ];
             },
         );
 
         return new LengthAwarePaginator(
-            items: $cached['items'],
-            total: $cached['total'],
-            perPage: $cached['per_page'],
-            currentPage: $cached['current_page'],
+            items: data_get($usersListData, 'items'),
+            total: data_get($usersListData, 'total'),
+            perPage: data_get($usersListData, 'per_page'),
+            currentPage: data_get($usersListData, 'current_page'),
         );
     }
 

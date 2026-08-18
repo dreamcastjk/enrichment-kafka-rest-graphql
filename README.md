@@ -29,7 +29,19 @@ docker compose exec app php artisan l5-swagger:generate
 
 API documentation available at http://localhost:8080/api/documentation by default (see config/l5-swagger.php for details)
 
-- Testing launch
+# GraphQL GUI 
+For testing queries accessible in dev mode at http://localhost:8080/graphiql (see package documentation)
+
+# GraphQL documentation (only dev)
+Available at http://localhost:8080/graphql-docs/
+For generating/regenerating docs run:
+```bash
+docker compose run --rm spectaql
+```
+
+# Testing
+
+- Launch tests
 ```bash
 docker compose exec app ./vendor/bin/pest
 ```

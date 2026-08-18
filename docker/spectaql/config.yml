@@ -1,0 +1,22 @@
+spectaql:
+  displayAllServers: false
+
+introspection:
+  # nginx - имя сервиса внутри docker-сети (не localhost и не app -
+  # nginx слушает на 80-м порту внутри сети, а PHP-FPM app:9000
+  # напрямую HTTP не принимает).
+  url: http://nginx/graphql
+  headers:
+    Content-Type: application/json
+
+info:
+  title: Enrichment GraphQL API
+  description: |
+    Документация GraphQL API, сгенерированная автоматически через
+    introspection-запрос к живой схеме. Зеркалирует REST API
+    (см. /api/documentation), но со своими типами и мутациями.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/graphql
+    description: Локальная разработка (docker-compose)

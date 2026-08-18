@@ -142,6 +142,25 @@ services:
         networks:
             - app-network
 
+    # ---------- SpectaQL (генератор статической GraphQL-документации) ----------
+    # НЕ поднимается автоматически при "docker compose up -d" (profiles: tools) -
+    # это разовый генератор, а не постоянно работающий сервис. Запускать вручную:
+    #   docker compose run --rm spectaql
+    spectaql:
+        build:
+            context: .
+            dockerfile: docker/spectaql/Dockerfile
+        container_name: laravel-spectaql
+        profiles:
+            - tools
+        volumes:
+            - ./docker/spectaql/config.yml:/app/config.yml:ro
+            - ./public/graphql-docs:/app/public
+        depends_on:
+            - nginx
+        networks:
+            - app-network
+
 volumes:
     pgdata:
     kafka_data:

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Repositories\UserRepository;
 use Illuminate\Foundation\Application;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
@@ -14,6 +15,7 @@ use App\Services\Client\GenderizeUserClient;
 use App\Services\Client\NationalizeUserClient;
 use App\Contracts\Services\Cache\UserCacheServiceContract;
 use App\Contracts\Services\Client\UserDataEnrichmentClient;
+use App\Contracts\UserRepository as UserRepositoryContract;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,6 +33,8 @@ class AppServiceProvider extends ServiceProvider
                 return $this->app->make($clientClass);
             }
         );
+
+        $this->app->bind(abstract: UserRepositoryContract::class, concrete: UserRepository::class);
 
         $this->app->singleton(abstract: UserCacheServiceContract::class, concrete: UserCacheService::class);
     }

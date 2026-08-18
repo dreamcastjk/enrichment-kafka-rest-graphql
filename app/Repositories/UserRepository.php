@@ -8,7 +8,9 @@ use App\Models\User;
 use App\DTO\UserData;
 use App\DTO\Query\UserSearchQuery;
 use App\Contracts\HasRepositoryModel;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Contracts\UserRepository as UserRepositoryContract;
 
@@ -56,6 +58,11 @@ class UserRepository implements HasRepositoryModel, UserRepositoryContract
     public function update(int $id, UserData $data): void
     {
         $this->getBaseQuery()->where('id', $id)->update($data->toArray());
+    }
+
+    public function findById(int $id): Model|Collection|null
+    {
+        return $this->getBaseQuery()->findOrFail($id);
     }
 
     public function deleteById(int $id): void
