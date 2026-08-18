@@ -11,7 +11,10 @@ use App\Enums\Logging\LogChannel;
 class LogData extends Data
 {
     public LogChannel $channel;
+
     public LogType $type = LogType::Info;
+
     public string $message;
+
     public array $contextData = [];
 }

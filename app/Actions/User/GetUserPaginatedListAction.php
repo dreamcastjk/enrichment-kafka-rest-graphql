@@ -10,9 +10,7 @@ use App\Contracts\Services\Cache\UserCacheServiceContract;
 
 class GetUserPaginatedListAction
 {
-    public function __construct(private readonly UserCacheServiceContract $userCacheService)
-    {
-    }
+    public function __construct(private readonly UserCacheServiceContract $userCacheService) {}
 
     public function execute(UserSearchQuery $query): LengthAwarePaginator
     {

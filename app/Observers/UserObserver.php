@@ -9,9 +9,7 @@ use App\Contracts\Services\Cache\UserCacheServiceContract;
 
 class UserObserver
 {
-    public function __construct(private readonly UserCacheServiceContract $userCacheService)
-    {
-    }
+    public function __construct(private readonly UserCacheServiceContract $userCacheService) {}
 
     public function saved(User $user): void
     {

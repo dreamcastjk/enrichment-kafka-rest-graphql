@@ -6,7 +6,6 @@ namespace App\Actions\User;
 
 use App\DTO\UserData;
 use App\DTO\FioErrorData;
-use App\DTO\BaseUserData;
 use App\Events\FioErrorEvent;
 use Spatie\LaravelData\Optional;
 use App\Enums\ExternalApi\EnrichmentType;
@@ -58,9 +57,9 @@ class GetFullUserDataAction
 
         $fullData = [
             ...$data->toArray(),
-            'age' =>  is_null($ageData) ? $data->age : data_get(target: $ageData, key: 'age'),
+            'age' => is_null($ageData) ? $data->age : data_get(target: $ageData, key: 'age'),
             'gender' => is_null($genderData) ? $data->gender : data_get(target: $genderData, key: 'gender'),
-            'nationality' => is_null($nationalityData) ? $data->nationality : data_get(target: $nationalityData, key: 'country.0.country_id')
+            'nationality' => is_null($nationalityData) ? $data->nationality : data_get(target: $nationalityData, key: 'country.0.country_id'),
         ];
 
         return UserData::from($fullData);

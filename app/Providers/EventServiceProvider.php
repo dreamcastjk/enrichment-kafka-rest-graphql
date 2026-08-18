@@ -20,7 +20,7 @@ class EventServiceProvider extends ServiceProvider
         FioErrorEvent::class => [
             LogFailedFioValidationListener::class,
             ProduceFailedFioListener::class,
-        ]
+        ],
     ];
 
     public function shouldDiscoverEvents(): bool

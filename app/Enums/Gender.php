@@ -13,6 +13,6 @@ enum Gender: string
     {
         $list = [self::Male, self::Female];
 
-         return $asArray ? $list : array_map(static fn (self $sex) => $sex->value, $list);
+        return $asArray ? $list : array_map(static fn (self $sex) => $sex->value, $list);
     }
 }

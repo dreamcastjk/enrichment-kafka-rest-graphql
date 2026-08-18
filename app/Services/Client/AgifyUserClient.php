@@ -10,5 +10,4 @@ class AgifyUserClient extends BaseUserDataEnrichmentClient
     {
         return config(key: 'external_api.agify.url');
     }
-
 }

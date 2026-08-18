@@ -12,5 +12,5 @@ class BaseUserData extends Data
 
     public string $surname;
 
-    public string|null $patronymic;
+    public ?string $patronymic;
 }

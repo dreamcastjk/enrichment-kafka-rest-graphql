@@ -12,8 +12,5 @@ class FioReceivedEvent
 {
     use Dispatchable, SerializesModels;
 
-    public function __construct(public readonly KafkaMessage $message)
-    {
-
-    }
+    public function __construct(public readonly KafkaMessage $message) {}
 }

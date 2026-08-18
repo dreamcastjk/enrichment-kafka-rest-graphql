@@ -5,8 +5,8 @@ declare(strict_types=1);
 use App\Models\User;
 use App\Enums\Gender;
 use Illuminate\Support\Facades\Cache;
-use App\Services\Client\AgifyUserClient;
 use App\Services\Cache\UserCacheService;
+use App\Services\Client\AgifyUserClient;
 use App\Services\Client\GenderizeUserClient;
 use App\Services\Client\NationalizeUserClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -60,7 +60,7 @@ it(description: 'Stores user by given data', closure: function () {
                 [
                     'country_id' => 'RU',
                 ],
-            ]
+            ],
         ]),
     ]);
 

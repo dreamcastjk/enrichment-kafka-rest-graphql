@@ -8,10 +8,10 @@ use App\Models\User;
 use App\DTO\UserData;
 use OpenApi\Attributes as OA;
 use Illuminate\Http\JsonResponse;
-use App\Http\Requests\UserRequest;
 use App\DTO\Query\UserSearchQuery;
-use App\Http\Resources\UserResource;
+use App\Http\Requests\UserRequest;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\UserResource;
 use App\Actions\User\StoreUserAction;
 use App\Actions\User\DeleteUserAction;
 use App\Actions\User\UpdateUserAction;
@@ -22,7 +22,6 @@ use App\Actions\User\GetUserPaginatedListAction;
 #[OA\Tag(name: 'Users', description: 'Управление пользователями')]
 class UserController extends Controller
 {
-
     #[OA\Get(
         path: '/api/users',
         summary: 'Получить постраничный список пользователей',

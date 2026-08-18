@@ -29,7 +29,7 @@ class LogReceivedFioListener
                 'partition' => $event->message->getPartition(),
                 'offset' => $event->message->getOffset(),
                 'body' => $event->message->getBody(),
-            ]
+            ],
         ]);
 
         $this->logHelper->write($logData);

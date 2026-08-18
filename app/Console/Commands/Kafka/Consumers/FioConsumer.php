@@ -6,8 +6,8 @@ namespace App\Console\Commands\Kafka\Consumers;
 
 use Illuminate\Console\Command;
 use Junges\Kafka\Facades\Kafka;
-use Illuminate\Console\Attributes\Signature;
 use App\Kafka\Handlers\ProcessUserHandler;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Attributes\Description;
 
 #[Signature('app:fio-consumer')]

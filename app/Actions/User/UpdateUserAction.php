@@ -10,9 +10,7 @@ use App\Repositories\UserRepository;
 
 class UpdateUserAction
 {
-    public function __construct(private readonly UserRepository $userRepository)
-    {
-    }
+    public function __construct(private readonly UserRepository $userRepository) {}
 
     public function execute(User $user, UserData $data): User
     {

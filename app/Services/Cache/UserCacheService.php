@@ -17,13 +17,11 @@ class UserCacheService implements UserCacheServiceContract
 
     private const TTL_DEFAULT_IN_SECONDS = 3600;
 
-    private const string CACHE_KEY_USER = "user:id-%d";
+    private const string CACHE_KEY_USER = 'user:id-%d';
 
-    private const string CACHE_KEY_PAGINATED_LIST = "users:page-%d:per-page-%d";
+    private const string CACHE_KEY_PAGINATED_LIST = 'users:page-%d:per-page-%d';
 
-    public function __construct(private readonly UserRepository $userRepository)
-    {
-    }
+    public function __construct(private readonly UserRepository $userRepository) {}
 
     public function getPaginatedList(UserSearchQuery $query): LengthAwarePaginator
     {

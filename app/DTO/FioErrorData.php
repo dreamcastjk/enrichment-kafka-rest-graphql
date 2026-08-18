@@ -9,5 +9,6 @@ use Spatie\LaravelData\Data;
 class FioErrorData extends Data
 {
     public array $body;
+
     public string $errorMessage;
 }

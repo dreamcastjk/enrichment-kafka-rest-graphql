@@ -7,16 +7,14 @@ namespace App\Kafka\Handlers;
 use Exception;
 use App\DTO\UserData;
 use App\DTO\FioErrorData;
-use App\DTO\BaseUserData;
+use App\Events\FioErrorEvent;
 use App\Events\FioReceivedEvent;
 use Junges\Kafka\Contracts\Handler;
-use App\Events\FioErrorEvent;
 use App\Actions\User\StoreUserAction;
 use Illuminate\Support\Facades\Validator;
-use Junges\Kafka\Contracts\MessageConsumer;
 use Junges\Kafka\Contracts\ConsumerMessage;
+use Junges\Kafka\Contracts\MessageConsumer;
 use Illuminate\Validation\ValidationException;
-use App\Actions\User\GetFullUserDataAction;
 
 class ProcessUserHandler implements Handler
 {

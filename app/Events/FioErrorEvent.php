@@ -12,7 +12,5 @@ class FioErrorEvent
 {
     use Dispatchable, SerializesModels;
 
-    public function __construct(public readonly FioErrorData $data)
-    {
-    }
+    public function __construct(public readonly FioErrorData $data) {}
 }

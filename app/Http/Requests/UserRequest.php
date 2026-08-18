@@ -9,7 +9,6 @@ use OpenApi\Attributes as OA;
 use Illuminate\Validation\Rules\Enum;
 use Illuminate\Foundation\Http\FormRequest;
 
-
 #[OA\Schema(
     schema: 'UserRequest',
     title: 'User request body',

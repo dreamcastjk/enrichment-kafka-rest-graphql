@@ -10,9 +10,7 @@ use App\Actions\User\GetUserPaginatedListAction;
 
 final readonly class UsersQuery
 {
-    public function __construct(private GetUserPaginatedListAction $action)
-    {
-    }
+    public function __construct(private GetUserPaginatedListAction $action) {}
 
     public function __invoke(mixed $_, array $args): array
     {

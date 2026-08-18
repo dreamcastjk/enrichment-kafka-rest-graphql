@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
-#[OA\Info(version: "1.0.0", title: "Enrichment OpenAPI documentation")]
+#[OA\Info(version: '1.0.0', title: 'Enrichment OpenAPI documentation')]
 abstract class Controller
 {
     public function successResponse(

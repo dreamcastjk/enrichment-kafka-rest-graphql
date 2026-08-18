@@ -9,9 +9,7 @@ use App\Repositories\UserRepository;
 
 class DeleteUserAction
 {
-    public function __construct(private readonly UserRepository $userRepository)
-    {
-    }
+    public function __construct(private readonly UserRepository $userRepository) {}
 
     public function execute(User $user): void
     {

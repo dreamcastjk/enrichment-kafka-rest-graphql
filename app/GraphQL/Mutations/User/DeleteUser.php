@@ -9,9 +9,7 @@ use App\Contracts\UserRepository as UserRepositoryContract;
 
 final readonly class DeleteUser
 {
-    public function __construct(private DeleteUserAction $action, private UserRepositoryContract $userRepository)
-    {
-    }
+    public function __construct(private DeleteUserAction $action, private UserRepositoryContract $userRepository) {}
 
     public function __invoke(mixed $_, array $args): void
     {
