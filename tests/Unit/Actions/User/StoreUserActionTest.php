@@ -8,7 +8,9 @@ use App\Enums\Gender;
 use App\Contracts\UserRepository;
 use App\Actions\User\StoreUserAction;
 
-test('Stores user by provided data', function (): void {
+test('stores user by provided data', function (): void {
+    Http::preventStrayRequests();
+
     $userRepositoryMock = $this->mock(UserRepository::class);
 
     $data = UserData::from([
@@ -20,20 +22,16 @@ test('Stores user by provided data', function (): void {
         'gender' => fake()->randomElement(Gender::getList(asArray: true)),
     ]);
 
-    $action = $this->app->make(StoreUserAction::class);
+    $storedUser = User::factory()->make($data->toArray());
 
-    $user = $action->execute($data);
+    $userRepositoryMock->shouldReceive('store')
+        ->once()
+        ->with(Mockery::type(UserData::class))
+        ->andReturn($storedUser);
 
-    $repositoryReturnedUser = User::withoutEvents(fn (): User => User::factory()->create(attributes: $data->toArray()));
+    $user = $this->app->make(StoreUserAction::class)->execute($data);
 
-    $userRepositoryMock->shouldReceive('store')->with($data)->andReturn($repositoryReturnedUser);
+    $userRepositoryMock->shouldHaveReceived('store')->once();
 
-    expect($user->except(attributes: ['id', 'password', 'remember_token']))
-        ->toEqual($repositoryReturnedUser->except(attributes: [
-            'id',
-            'password',
-            'remember_token',
-            'email',
-            'email_verified_at',
-        ]));
+    expect($user)->toBe($storedUser);
 });
