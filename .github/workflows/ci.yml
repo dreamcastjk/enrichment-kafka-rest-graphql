@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Enrichment Tests (docker compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create .env.testing from committed example
+        run: cp .env.testing.example .env.testing
+
+      - name: Build app image
+        run: docker compose build app
+
+      - name: Start dependencies (postgres, redis, kafka)
+        run: docker compose up -d --wait postgres redis kafka
+
+      - name: Show running containers
+        run: docker compose ps
+
+      - name: Install composer dependencies
+        run: docker compose run --rm -T --no-deps app composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Run test suite
+        run: docker compose run --rm -T --no-deps app php artisan test
