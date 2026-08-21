@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\User;
 
 use App\Models\User;
-use App\Repositories\UserRepository;
+use App\Contracts\UserRepository;
 
 class DeleteUserAction
 {
@@ -13,6 +13,6 @@ class DeleteUserAction
 
     public function execute(User $user): void
     {
-        $this->userRepository->deleteById($user->id);
+        $this->userRepository->delete($user);
     }
 }

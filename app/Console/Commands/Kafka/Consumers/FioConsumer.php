@@ -11,7 +11,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Attributes\Description;
 
 #[Signature('app:fio-consumer')]
-#[Description('Command description')]
+#[Description('Consumes users from kafka topic')]
 class FioConsumer extends Command
 {
     public function handle(): int

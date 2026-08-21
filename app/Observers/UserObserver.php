@@ -18,7 +18,7 @@ class UserObserver
 
     public function deleted(User $user): void
     {
-        $this->userCacheService->delete($user->id);
+        $this->userCacheService->delete($user);
         $this->userCacheService->flushAll();
     }
 }

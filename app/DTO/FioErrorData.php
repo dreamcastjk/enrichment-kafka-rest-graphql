@@ -10,5 +10,5 @@ class FioErrorData extends Data
 {
     public array $body;
 
-    public string $errorMessage;
+    public array|string $errorMessage;
 }

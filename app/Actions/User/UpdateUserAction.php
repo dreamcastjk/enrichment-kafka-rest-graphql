@@ -6,7 +6,7 @@ namespace App\Actions\User;
 
 use App\Models\User;
 use App\DTO\UserData;
-use App\Repositories\UserRepository;
+use App\Contracts\UserRepository;
 
 class UpdateUserAction
 {
@@ -14,8 +14,8 @@ class UpdateUserAction
 
     public function execute(User $user, UserData $data): User
     {
-        $this->userRepository->update(id: $user->id, data: $data);
+        $this->userRepository->update($user, $data);
 
-        return $user->refresh();
+        return $user;
     }
 }

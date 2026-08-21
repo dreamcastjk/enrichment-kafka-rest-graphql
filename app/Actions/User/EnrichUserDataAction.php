@@ -12,7 +12,7 @@ use App\Enums\ExternalApi\EnrichmentType;
 use App\Exceptions\FioClientErrorException;
 use App\Contracts\Services\Client\UserDataEnrichmentClient;
 
-class GetFullUserDataAction
+class EnrichUserDataAction
 {
     private readonly UserDataEnrichmentClient $agifyClient;
 

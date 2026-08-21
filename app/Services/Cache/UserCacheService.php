@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Services\Cache;
 
 use App\Models\User;
+use App\Contracts\UserRepository;
 use App\DTO\Query\UserSearchQuery;
-use App\Repositories\UserRepository;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Contracts\Services\Cache\UserCacheServiceContract;
@@ -56,7 +56,7 @@ class UserCacheService implements UserCacheServiceContract
 
         Cache::tags(names: [static::TAG])->put(
             key: $this->getUserKey(id: data_get(target: $user, key: 'id')),
-            value: $user,
+            value: $userData,
             ttl: static::TTL_DEFAULT_IN_SECONDS
         );
 
@@ -73,12 +73,12 @@ class UserCacheService implements UserCacheServiceContract
         Cache::tags(names: [self::TAG])->flush();
     }
 
-    private function getPaginatedListKey(int $page, int $perPage): string
+    public function getPaginatedListKey(int $page, int $perPage): string
     {
         return sprintf(static::CACHE_KEY_PAGINATED_LIST, $page, $perPage);
     }
 
-    private function getUserKey(int $id): string
+    public function getUserKey(int $id): string
     {
         return sprintf(static::CACHE_KEY_USER, $id);
     }

@@ -16,8 +16,6 @@ use App\Contracts\UserRepository as UserRepositoryContract;
 
 class UserRepository implements HasRepositoryModel, UserRepositoryContract
 {
-    public const int DEFAULT_LIST_PAGINATION_PER_PAGE = 5;
-
     public function getModel(): string
     {
         return User::class;
@@ -55,9 +53,14 @@ class UserRepository implements HasRepositoryModel, UserRepositoryContract
         return $this->getBaseQuery()->create(attributes: $data->toArray());
     }
 
-    public function update(int $id, UserData $data): void
+    public function updateById(int $id, UserData $data): void
     {
         $this->getBaseQuery()->where('id', $id)->update($data->toArray());
+    }
+
+    public function update(User $user, UserData $data): void
+    {
+        $user->update($data->toArray());
     }
 
     public function findById(int $id): Model|Collection|null
@@ -65,8 +68,8 @@ class UserRepository implements HasRepositoryModel, UserRepositoryContract
         return $this->getBaseQuery()->findOrFail($id);
     }
 
-    public function deleteById(int $id): void
+    public function delete(User $user): void
     {
-        $this->getBaseQuery()->where('id', $id)->delete();
+        $user->delete();
     }
 }

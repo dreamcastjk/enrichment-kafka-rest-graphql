@@ -17,4 +17,8 @@ interface UserCacheServiceContract
     public function delete(User $user): void;
 
     public function flushAll(): void;
+
+    public function getPaginatedListKey(int $page, int $perPage): string;
+
+    public function getUserKey(int $id): string;
 }

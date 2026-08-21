@@ -11,12 +11,6 @@ class LogHelper
 {
     public function write(LogData $data): void
     {
-        $channel = $data->channel;
-
-        if (empty($channel)) {
-            $channel = config(key: 'logging.default');
-        }
-
-        Log::channel($channel->value)->{$data->type->value}($data->message, $data->contextData);
+        Log::channel($data->channel->value)->{$data->type->value}($data->message, $data->contextData);
     }
 }

@@ -15,6 +15,6 @@ final readonly class DeleteUser
     {
         $user = $this->userRepository->findById(id: data_get($args, key: 'id'));
 
-        $this->action->execute($user->id);
+        $this->action->execute($user);
     }
 }

@@ -28,14 +28,24 @@ class ProcessUserHandler implements Handler
             $this->processMessageData($data);
 
             $consumer->commit();
-        } catch (Exception|ValidationException $exception) {
-            $errorData = FioErrorData::from(['body' => $message->getBody(), 'errorMessage' => $exception->getMessage()]);
+        } catch (ValidationException $exception) {
+            $errorData = FioErrorData::from([
+                'body' => $message->getBody(),
+                'errorMessage' => $exception->errors(),
+            ]);
 
             FioErrorEvent::dispatch($errorData);
 
-            if (! $exception instanceof ValidationException) {
-                throw $exception;
-            }
+            $consumer->commit();
+        } catch (Exception $exception) {
+            $errorData = FioErrorData::from([
+                'body' => $message->getBody(),
+                'errorMessage' => $exception->getMessage(),
+            ]);
+
+            FioErrorEvent::dispatch($errorData);
+
+            throw $exception;
         }
     }
 
