@@ -34,7 +34,7 @@ jobs:
         run: docker compose run --rm -T --no-deps app composer install --no-interaction --prefer-dist --no-progress
 
       - name: Run migrations
-        run: docker compose run --rm -T --no-deps app php artisan migrate:fresh
+        run: docker compose run --rm -T --no-deps app php artisan migrate:fresh --env=testing
 
       - name: Run test suite
         run: docker compose run --rm -T --no-deps app php artisan test
